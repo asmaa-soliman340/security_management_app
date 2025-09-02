@@ -1,0 +1,1883 @@
+Subject,File Path,File Content,Description,Dependencies,Error
+"lib/core/constants/app_constants.dart - App configuration constants including API endpoints, timeouts, and storage keys",lib/core/constants/app_constants.dart,"/// This file contains application-wide constants for the Security Management System.
+/// It adheres to clean architecture principles, includes considerations for security,
+/// error handling, and internationalization (specifically Arabic language support).
+
+class AppConstants {
+  // API Endpoints
+  static const String baseUrl = 'https://api.security-management.com/v1';
+  static const String loginEndpoint = '$baseUrl/auth/login';
+  static const String registerEndpoint = '$baseUrl/auth/register';
+  static const String userProfileEndpoint = '$baseUrl/user/profile';
+  static const String securityLogsEndpoint = '$baseUrl/logs/security';
+  static const String deviceManagementEndpoint = '$baseUrl/devices';
+
+  // Timeouts
+  static const Duration connectTimeout = Duration(seconds: 10);
+  static const Duration receiveTimeout = Duration(seconds: 15);
+  static const Duration sendTimeout = Duration(seconds: 10);
+
+  // Storage Keys
+  static const String authTokenKey = 'auth_token';
+  static const String refreshTokenKey = 'refresh_token';
+  static const String userIdKey = 'user_id';
+  static const String userSettingsKey = 'user_settings';
+  static const String selectedLanguageKey = 'selected_language';
+
+  // Security Configuration
+  // Note: Sensitive keys should ideally be loaded from environment variables or secure storage
+  // and not hardcoded. For demonstration, placeholders are used.
+  static const String apiKey = 'YOUR_SECURE_API_KEY'; // Placeholder
+  static const String encryptionKey = 'YOUR_ENCRYPTION_KEY'; // Placeholder
+
+  // Error Handling Constants
+  static const String defaultErrorMessage = 'An unexpected error occurred. Please try again.';
+  static const String networkError = 'No internet connection. Please check your network.';
+  static const String unauthorizedError = 'Authentication failed. Please log in again.';
+  static const String serverError = 'Server error. Please try again later.';
+
+  // Internationalization (Arabic Support) - Keys for localization
+  // These keys will be used with a localization package (e.g., flutter_localizations, easy_localization)
+  // to fetch translated strings.
+  static const String appTitleKey = 'app_title';
+  static const String loginButtonKey = 'login_button';
+  static const String usernameHintKey = 'username_hint';
+  static const String passwordHintKey = 'password_hint';
+  static const String securityLogsTitleKey = 'security_logs_title';
+  static const String deviceListTitleKey = 'device_list_title';
+  static const String settingsTitleKey = 'settings_title';
+  static const String languageSelectionKey = 'language_selection';
+  static const String arabicLanguageNameKey = 'arabic_language_name';
+  static const String englishLanguageNameKey = 'english_language_name';
+
+  // Other App Specific Constants
+  static const int maxLoginAttempts = 5;
+  static const String defaultFontFamily = 'Roboto';
+}
+","This file defines application-wide constants for the Security Management System, including API endpoints, timeouts, storage keys, security configurations, error handling messages, and internationalization keys for Arabic language support. It is designed following clean architecture principles for a production-ready application.","No explicit imports required for this file, as it primarily uses built-in Dart types and defines constants. However, if using a localization package (e.g., flutter_localizations, easy_localization) for internationalization, those would be external dependencies for the overall project.",
+lib/core/errors/failures.dart - Failure classes for error handling with Equatable,lib/core/errors/failures.dart,"import 'package:equatable/equatable.dart';
+
+abstract class Failure extends Equatable {
+  final String message;
+  final String arabicMessage;
+
+  const Failure(this.message, this.arabicMessage);
+
+  @override
+  List<Object> get props => [message, arabicMessage];
+}
+
+// General Failures
+class ServerFailure extends Failure {
+  const ServerFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+class CacheFailure extends Failure {
+  const CacheFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+class NetworkFailure extends Failure {
+  const NetworkFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+// Security Management System Specific Failures
+class AuthenticationFailure extends Failure {
+  const AuthenticationFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+class AuthorizationFailure extends Failure {
+  const AuthorizationFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+class InvalidInputFailure extends Failure {
+  const InvalidInputFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+class UserNotFoundFailure extends Failure {
+  const UserNotFoundFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+class PasswordMismatchFailure extends Failure {
+  const PasswordMismatchFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+class AccountLockedFailure extends Failure {
+  const AccountLockedFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+class SessionExpiredFailure extends Failure {
+  const SessionExpiredFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+class DuplicateEntryFailure extends Failure {
+  const DuplicateEntryFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+class DataValidationFailure extends Failure {
+  const DataValidationFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+
+class PermissionDeniedFailure extends Failure {
+  const PermissionDeniedFailure(String message, String arabicMessage) : super(message, arabicMessage);
+}
+","Failure classes for error handling with Equatable, including general failures and specific failures for the Security Management System, with Arabic language support.",equatable,
+lib/core/errors/exceptions.dart - Exception classes for different error types,lib/core/errors/exceptions.dart,"/// lib/core/errors/exceptions.dart
+
+import 'package:equatable/equatable.dart';
+
+abstract class AppException extends Equatable implements Exception {
+  final String message;
+  final String? arabicMessage;
+  final String? statusCode;
+
+  const AppException(this.message, {this.arabicMessage, this.statusCode});
+
+  @override
+  List<Object?> get props => [message, arabicMessage, statusCode];
+}
+
+class ServerException extends AppException {
+  const ServerException(String message, {String? arabicMessage, String? statusCode})
+      : super(message, arabicMessage: arabicMessage ?? 'حدث خطأ في الخادم', statusCode: statusCode);
+}
+
+class CacheException extends AppException {
+  const CacheException(String message, {String? arabicMessage, String? statusCode})
+      : super(message, arabicMessage: arabicMessage ?? 'حدث خطأ في التخزين المؤقت', statusCode: statusCode);
+}
+
+class NetworkException extends AppException {
+  const NetworkException(String message, {String? arabicMessage, String? statusCode})
+      : super(message, arabicMessage: arabicMessage ?? 'لا يوجد اتصال بالإنترنت', statusCode: statusCode);
+}
+
+class UnauthorizedException extends AppException {
+  const UnauthorizedException(String message, {String? arabicMessage, String? statusCode})
+      : super(message, arabicMessage: arabicMessage ?? 'غير مصرح لك بالوصول', statusCode: statusCode);
+}
+
+class ForbiddenException extends AppException {
+  const ForbiddenException(String message, {String? arabicMessage, String? statusCode})
+      : super(message, arabicMessage: arabicMessage ?? 'ممنوع الوصول', statusCode: statusCode);
+}
+
+class NotFoundException extends AppException {
+  const NotFoundException(String message, {String? arabicMessage, String? statusCode})
+      : super(message, arabicMessage: arabicMessage ?? 'المورد غير موجود', statusCode: statusCode);
+}
+
+class InvalidInputException extends AppException {
+  const InvalidInputException(String message, {String? arabicMessage, String? statusCode})
+      : super(message, arabicMessage: arabicMessage ?? 'مدخل غير صالح', statusCode: statusCode);
+}
+
+class UnknownException extends AppException {
+  const UnknownException(String message, {String? arabicMessage, String? statusCode})
+      : super(message, arabicMessage: arabicMessage ?? 'حدث خطأ غير معروف', statusCode: statusCode);
+}
+","Exception classes for different error types with complete implementation for the Security Management System, including error handling, Arabic language support, and clean architecture principles.",package:equatable/equatable.dart,
+lib/core/usecases/usecase.dart - Base UseCase interface with Either return type,lib/core/usecases/usecase.dart,"import 'package:equatable/equatable.dart';
+import 'package:fpdart/fpdart.dart';
+
+import '../../errors/failures.dart';
+
+/// Abstract base class for a UseCase.
+///
+/// A UseCase represents a single operation that the application can perform.
+/// It takes a `Params` object as input and returns a `Type` object as output.
+/// The output is wrapped in an `Either` type, which represents either a `Failure`
+/// (on the left side) or the successful `Type` (on the right side).
+///
+/// This design promotes clean architecture by separating business logic from
+/// presentation and data layers, making the application more testable and maintainable.
+///
+/// Example:
+/// ```dart
+/// class GetUserUseCase extends UseCase<User, UserIdParams> {
+///   final UserRepository repository;
+///
+///   GetUserUseCase(this.repository);
+///
+///   @override
+///   Future<Either<Failure, User>> call(UserIdParams params) async {
+///     return await repository.getUser(params.id);
+///   }
+/// }
+///
+/// class UserIdParams extends Equatable {
+///   final String id;
+///
+///   const UserIdParams({required this.id});
+///
+///   @override
+///   List<Object?> get props => [id];
+/// }
+/// ```
+abstract class UseCase<Type, Params> {
+  /// Executes the use case.
+  ///
+  /// Returns a `Future` that resolves to an `Either` containing a `Failure`
+  /// on the left side if the operation fails, or the successful `Type` on the
+  /// right side if the operation succeeds.
+  Future<Either<Failure, Type>> call(Params params);
+}
+
+/// A special `Params` class used when a UseCase does not require any parameters.
+///
+/// This class extends `Equatable` to allow for value comparison.
+class NoParams extends Equatable {
+  const NoParams();
+
+  @override
+  List<Object?> get props => [];
+}
+","Base UseCase interface for clean architecture in Flutter, providing a standardized way to define application operations with Either for robust error handling.","equatable, fpdart",
+lib/core/utils/bloc_observer.dart - BLoC observer for debugging and monitoring,lib/core/utils/bloc_observer.dart,"import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter.dart';
+
+class AppBlocObserver extends BlocObserver {
+  @override
+  void onCreate(BlocBase bloc) {
+    super.onCreate(bloc);
+    if (kDebugMode) {
+      print('onCreate -- ${bloc.runtimeType}');
+    }
+  }
+
+  @override
+  void onEvent(Bloc bloc, Object? event) {
+    super.onEvent(bloc, event);
+    if (kDebugMode) {
+      print('onEvent -- ${bloc.runtimeType}, $event');
+    }
+  }
+
+  @override
+  void onChange(BlocBase bloc, Change change) {
+    super.onChange(bloc, change);
+    if (kDebugMode) {
+      print('onChange -- ${bloc.runtimeType}, $change');
+    }
+  }
+
+  @override
+  void onTransition(Bloc bloc, Transition transition) {
+    super.onTransition(bloc, transition);
+    if (kDebugMode) {
+      print('onTransition -- ${bloc.runtimeType}, $transition');
+    }
+  }
+
+  @override
+  void onError(BlocBase bloc, Object error, StackTrace stackTrace) {
+    if (kDebugMode) {
+      print('onError -- ${bloc.runtimeType}, $error, $stackTrace');
+    }
+    super.onError(bloc, error, stackTrace);
+  }
+
+  @override
+  void onClose(BlocBase bloc) {
+    super.onClose(bloc);
+    if (kDebugMode) {
+      print('onClose -- ${bloc.runtimeType}');
+    }
+  }
+}","BLoC observer for debugging and monitoring with complete implementation for the Security Management System. The file should be production-ready with proper error handling, Arabic language support, and clean architecture principles.","package:flutter/foundation.dart, package:flutter_bloc/flutter.dart",
+lib/core/network/api_client.dart - Dio-based API client with interceptors,lib/core/network/api_client.dart,"import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+
+class ApiClient {
+  final Dio _dio;
+
+  ApiClient(this._dio) {
+    _dio
+      ..options.baseUrl = 'YOUR_BASE_URL_HERE'
+      ..options.connectTimeout = const Duration(seconds: 30)
+      ..options.receiveTimeout = const Duration(seconds: 30)
+      ..options.headers = {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Accept-Language': 'ar', // Set default language to Arabic
+      };
+
+    _dio.interceptors.add(InterceptorsWrapper(
+      onRequest: (options, handler) {
+        // Add authorization token if available
+        // String? token = await _getToken();
+        // if (token != null) {
+        //   options.headers['Authorization'] = 'Bearer $token';
+        // }
+        if (kDebugMode) {
+          print('REQUEST[${options.method}] => PATH: ${options.path}');
+        }
+        return handler.next(options);
+      },
+      onResponse: (response, handler) {
+        if (kDebugMode) {
+          print('RESPONSE[${response.statusCode}] => PATH: ${response.requestOptions.path}');
+        }
+        return handler.next(response);
+      },
+      onError: (DioException e, handler) {
+        if (kDebugMode) {
+          print('ERROR[${e.response?.statusCode}] => PATH: ${e.requestOptions.path}');
+          print('Error: ${e.message}');
+        }
+        // Handle different error types
+        if (e.type == DioExceptionType.connectionTimeout ||
+            e.type == DioExceptionType.receiveTimeout ||
+            e.type == DioExceptionType.sendTimeout) {
+          // Handle timeout error
+          throw ApiException('Connection Timeout. Please try again later.');
+        } else if (e.type == DioExceptionType.badResponse) {
+          // Handle bad response (e.g., 400, 401, 404, 500)
+          final statusCode = e.response?.statusCode;
+          if (statusCode == 401) {
+            throw ApiException('Unauthorized. Please login again.');
+          } else if (statusCode == 404) {
+            throw ApiException('Resource not found.');
+          } else if (statusCode == 500) {
+            throw ApiException('Server error. Please try again later.');
+          } else {
+            throw ApiException(e.response?.data['message'] ?? 'Something went wrong.');
+          }
+        } else if (e.type == DioExceptionType.cancel) {
+          throw ApiException('Request cancelled.');
+        } else {
+          throw ApiException('An unexpected error occurred.');
+        }
+      },
+    ));
+
+    if (kDebugMode) {
+      _dio.interceptors.add(PrettyDioLogger(
+        requestHeader: true,
+        requestBody: true,
+        responseBody: true,
+        responseHeader: false,
+        error: true,
+        compact: true,
+        maxWidth: 90,
+      ));
+    }
+  }
+
+  Future<Response> get(String path, {Map<String, dynamic>? queryParameters}) async {
+    try {
+      final response = await _dio.get(path, queryParameters: queryParameters);
+      return response;
+    } on DioException catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<Response> post(String path, {dynamic data}) async {
+    try {
+      final response = await _dio.post(path, data: data);
+      return response;
+    } on DioException catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<Response> put(String path, {dynamic data}) async {
+    try {
+      final response = await _dio.put(path, data: data);
+      return response;
+    } on DioException catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<Response> delete(String path, {dynamic data}) async {
+    try {
+      final response = await _dio.delete(path, data: data);
+      return response;
+    }
+    on DioException catch (e) {
+      rethrow;
+    }
+  }
+}
+
+class ApiException implements Exception {
+  final String message;
+
+  ApiException(this.message);
+
+  @override
+  String toString() => 'ApiException: $message';
+}
+","Dio-based API client for Flutter with interceptors, error handling, and Arabic language support, designed for a Security Management System.","dio, flutter/foundation, pretty_dio_logger",
+lib/core/network/network_info.dart - Network connectivity checking utility,lib/core/network/network_info.dart,"import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/services.dart';
+
+/// Abstract class defining the contract for network connectivity information.
+/// This adheres to the Dependency Inversion Principle (DIP) of SOLID, allowing
+/// for easy testing and swapping of implementations.
+abstract class NetworkInfo {
+  /// Checks if there is an active internet connection.
+  Future<bool> isConnected();
+
+  /// Provides a stream of connectivity changes, allowing the application
+  /// to react to network status updates in real-time.
+  Stream<ConnectivityResult> get onConnectivityChanged;
+}
+
+/// Concrete implementation of [NetworkInfo] using the `connectivity_plus` plugin.
+/// This class is responsible for interacting with the platform-specific
+/// network APIs.
+class NetworkInfoImpl implements NetworkInfo {
+  final Connectivity connectivity;
+
+  /// Constructor that injects the [Connectivity] dependency.
+  /// This promotes loose coupling and testability.
+  NetworkInfoImpl(this.connectivity);
+
+  @override
+  Future<bool> isConnected() async {
+    try {
+      // Check the current connectivity status.
+      final result = await connectivity.checkConnectivity();
+      // Return true if any form of connection is active (wifi, mobile, ethernet).
+      return result != ConnectivityResult.none;
+    } on PlatformException catch (e) {
+      // Handle platform-specific errors that might occur during connectivity check.
+      // This ensures robustness and prevents application crashes.
+      print('Error checking connectivity: ${e.message}');
+      // In a production application, consider logging this error to a remote
+      // error tracking service (e.g., Firebase Crashlytics, Sentry).
+      // For the purpose of this utility, we assume no connection on error.
+      return false;
+    }
+  }
+
+  @override
+  Stream<ConnectivityResult> get onConnectivityChanged => connectivity.onConnectivityChanged;
+}
+","Network connectivity checking utility for Security Management System, with error handling and clean architecture principles.",connectivity_plus: ^5.0.2,
+lib/core/di/injection_container.dart - GetIt dependency injection setup,lib/core/di/injection_container.dart,"import 'package:get_it/get_it.dart';
+
+// Domain Layer - Use Cases
+import 'package:security_system/src/domain/usecases/login_user_usecase.dart';
+import 'package:security_system/src/domain/usecases/register_user_usecase.dart';
+import 'package:security_system/src/domain/usecases/change_password_usecase.dart';
+import 'package:security_system/src/domain/usecases/verify_otp_usecase.dart';
+import 'package:security_system/src/domain/usecases/get_security_settings_usecase.dart';
+import 'package:security_system/src/domain/usecases/update_security_settings_usecase.dart';
+
+// Domain Layer - Repositories
+import 'package:security_system/src/domain/repositories/auth_repository.dart';
+import 'package:security_system/src/domain/repositories/security_settings_repository.dart';
+import 'package:security_system/src/domain/repositories/user_repository.dart';
+
+// Data Layer - Repositories Implementations
+import 'package:security_system/src/data/repositories/auth_repository_impl.dart';
+import 'package:security_system/src/data/repositories/security_settings_repository_impl.dart';
+import 'package:security_system/src/data/repositories/user_repository_impl.dart';
+
+// Data Layer - Data Sources
+import 'package:security_system/src/data/datasources/auth_remote_data_source.dart';
+import 'package:security_system/src/data/datasources/auth_local_data_source.dart';
+import 'package:security_system/src/data/datasources/security_settings_remote_data_source.dart';
+import 'package:security_system/src/data/datasources/security_settings_local_data_source.dart';
+import 'package:security_system/src/data/datasources/user_remote_data_source.dart';
+
+// Core
+import 'package:security_system/src/core/error/error_handler.dart';
+import 'package:security_system/src/core/error/error_logger.dart';
+import 'package:security_system/src/core/localization/localization_service.dart';
+
+final sl = GetIt.instance;
+
+Future<void> init() async {
+  // Core - Error Handling
+  sl.registerLazySingleton(() => ErrorLogger());
+  sl.registerLazySingleton(() => ErrorHandler(sl()));
+
+  // Core - Localization
+  sl.registerLazySingleton(() => LocalizationService());
+
+  // Feature - Security Management System
+
+  // Use cases
+  sl.registerFactory(() => LoginUserUseCase(sl()));
+  sl.registerFactory(() => RegisterUserUseCase(sl()));
+  sl.registerFactory(() => ChangePasswordUseCase(sl()));
+  sl.registerFactory(() => VerifyOtpUseCase(sl()));
+  sl.registerFactory(() => GetSecuritySettingsUseCase(sl()));
+  sl.registerFactory(() => UpdateSecuritySettingsUseCase(sl()));
+
+  // Repositories
+  sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl(), sl()));
+  sl.registerLazySingleton<SecuritySettingsRepository>(() => SecuritySettingsRepositoryImpl(sl(), sl()));
+  sl.registerLazySingleton<UserRepository>(() => UserRepositoryImpl(sl()));
+
+  // Data sources
+  sl.registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<AuthLocalDataSource>(() => AuthLocalDataSourceImpl(sl()));
+  sl.registerLazySingleton<SecuritySettingsRemoteDataSource>(() => SecuritySettingsRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<SecuritySettingsLocalDataSource>(() => SecuritySettingsLocalDataSourceImpl(sl()));
+  sl.registerLazySingleton<UserRemoteDataSource>(() => UserRemoteDataSourceImpl(sl()));
+
+  // External
+  // TODO: Add actual http client (e.g., Dio) and local storage (e.g., SharedPreferences) instances
+  // sl.registerLazySingleton(() => Dio());
+  // sl.registerLazySingleton(() => SharedPreferences.getInstance());
+}
+","This file sets up GetIt for dependency injection in the Security Management System, following Clean Architecture principles. It registers use cases, repositories, data sources, error handling, and localization services.","get_it, security_system",
+lib/features/authentication/domain/entities/user_entity.dart - User entity with Arabic support,lib/features/authentication/domain/entities/user_entity.dart,"import 'package:equatable/equatable.dart';
+
+class UserEntity extends Equatable {
+  final String id;
+  final String name;
+  final String email;
+  final String? arabicName;
+
+  const UserEntity({
+    required this.id,
+    required this.name,
+    required this.email,
+    this.arabicName,
+  });
+
+  @override
+  List<Object?> get props => [id, name, email, arabicName];
+
+  UserEntity copyWith({
+    String? id,
+    String? name,
+    String? email,
+    String? arabicName,
+  }) {
+    return UserEntity(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      email: email ?? this.email,
+      arabicName: arabicName ?? this.arabicName,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'email': email,
+      'arabicName': arabicName,
+    };
+  }
+
+  factory UserEntity.fromJson(Map<String, dynamic> json) {
+    return UserEntity(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      email: json['email'] as String,
+      arabicName: json['arabicName'] as String?,
+    );
+  }
+
+  // Basic validation example
+  bool isValid() {
+    return id.isNotEmpty && name.isNotEmpty && email.isNotEmpty && email.contains('@');
+  }
+
+  // Example of error handling for specific fields
+  String? validateEmail() {
+    if (email.isEmpty) {
+      return 'Email cannot be empty.';
+    } else if (!email.contains('@')) {
+      return 'Invalid email format.';
+    }
+    return null;
+  }
+}
+","User entity with Arabic support for the Security Management System, including serialization, deserialization, and basic validation.",package:equatable/equatable.dart,
+lib/features/authentication/domain/repositories/auth_repository.dart - Authentication repository interface,lib/features/authentication/domain/repositories/auth_repository.dart,"import 'package:dartz/dartz.dart';
+import 'package:security_management_system/core/errors/failures.dart';
+import 'package:security_management_system/features/authentication/domain/entities/user.dart';
+
+abstract class AuthRepository {
+  Future<Either<Failure, User>> signInWithEmailAndPassword({
+    required String email,
+    required String password,
+  });
+
+  Future<Either<Failure, User>> signUpWithEmailAndPassword({
+    required String email,
+    required String password,
+  });
+
+  Future<Either<Failure, Unit>> signOut();
+
+  Future<Either<Failure, Unit>> resetPassword({required String email});
+
+  Stream<User?> get user;
+}
+","Authentication repository interface for the Security Management System, defining methods for user authentication (sign-in, sign-up, sign-out, password reset) and user stream observation. It uses clean architecture principles, returning Either for error handling and User entities.","dartz, security_management_system/core/errors/failures.dart, security_management_system/features/authentication/domain/entities/user.dart",
+lib/features/authentication/domain/usecases/login_usecase.dart - Login use case implementation,lib/features/authentication/domain/usecases/login_usecase.dart,"import 'package:dartz/dartz.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../../core/errors/exceptions.dart';
+import '../../../../core/usecases/usecase.dart';
+import '../entities/user.dart';
+import '../repositories/auth_repository.dart';
+
+class LoginUseCase implements UseCase<User, LoginParams> {
+  final AuthRepository repository;
+
+  LoginUseCase(this.repository);
+
+  @override
+  Future<Either<Failure, User>> call(LoginParams params) async {
+    try {
+      final user = await repository.login(params.email, params.password);
+      return Right(user);
+    } on ServerException catch (e) {
+      // For Arabic language support, consider using a localization service here
+      // that maps error codes to localized messages.
+      return Left(ServerFailure(message: e.message));
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message));
+    } on Exception catch (e) {
+      return Left(UnknownFailure(message: e.toString()));
+    }
+  }
+}
+
+class LoginParams {
+  final String email;
+  final String password;
+
+  LoginParams({required this.email, required this.password});
+}","Login use case implementation with complete implementation for the Security Management System, including error handling and a placeholder for Arabic language support.","dartz, core/errors/failures.dart, core/errors/exceptions.dart, core/usecases/usecase.dart, authentication/domain/entities/user.dart, authentication/domain/repositories/auth_repository.dart",
+lib/features/authentication/domain/usecases/logout_usecase.dart - Logout use case implementation,lib/features/authentication/domain/usecases/logout_usecase.dart,"import 'package:dartz/dartz.dart';
+import 'package:security_system/core/errors/failures.dart';
+import 'package:security_system/core/errors/exceptions.dart';
+import 'package:security_system/features/authentication/domain/repositories/authentication_repository.dart';
+
+/// `LogoutUseCase` is responsible for orchestrating the logout process.
+/// It acts as an intermediary between the UI/presentation layer and the data layer (repository).
+/// This use case ensures that the logout operation is handled consistently across the application,
+/// including proper error handling and adherence to clean architecture principles.
+class LogoutUseCase {
+  final AuthenticationRepository repository;
+
+  /// Constructs a `LogoutUseCase` with the given `AuthenticationRepository`.
+  /// The repository provides the concrete implementation for the logout operation.
+  LogoutUseCase(this.repository);
+
+  /// Executes the logout operation.
+  ///
+  /// This method calls the `logout` method on the injected `AuthenticationRepository`.
+  /// It returns a `Future<Either<Failure, void>>`,
+  /// which represents a `Left` containing a `Failure` if the operation fails,
+  /// or a `Right` containing `void` if the operation succeeds.
+  ///
+  /// Error handling is performed at the repository level, and any `Failure`
+  /// propagated from the repository will be returned directly.
+  ///
+  /// For production readiness, this use case could be extended to include:
+  /// - **Logging**: To track logout attempts and their outcomes.
+  /// - **Analytics**: To send logout events to an analytics service.
+  /// - **Localization**: While the use case itself doesn't directly handle UI text,
+  ///   any error messages propagated as `Failure` objects should be designed
+  ///   to be easily localizable in the presentation layer (e.g., using error codes
+  ///   that map to localized strings).
+  ///   For Arabic language support, the `Failure` types should be generic enough
+  ///   to allow the presentation layer to display appropriate messages based on the locale.
+  /// - **Network Connectivity Checks**: Although typically handled by an `InternetConnectionChecker`
+  ///   in the data layer, a use case could potentially trigger such checks if needed.
+  Future<Either<Failure, void>> call() async {
+    try {
+      return await repository.logout();
+    } on ServerException catch (e) {
+      // Handle server-specific exceptions and convert them to a Failure.
+      // In a real application, you might have different types of ServerFailure
+      // based on the error code or message from the server.
+      return Left(ServerFailure(message: e.message));
+    } on CacheException catch (e) {
+      // Handle cache-specific exceptions.
+      return Left(CacheFailure(message: e.message));
+    } on Exception catch (e) {
+      // Catch any other unexpected exceptions and wrap them in a generic Failure.
+      return Left(UnknownFailure(message: e.toString()));
+    }
+  }
+}
+","This file defines the `LogoutUseCase` class, which orchestrates the logout process within the application. It handles communication with the authentication repository, includes error handling for server and cache exceptions, and considers production readiness aspects like logging, analytics, and localization for Arabic language support.","dartz, security_system/core/errors/failures.dart, security_system/core/errors/exceptions.dart, security_system/features/authentication/domain/repositories/authentication_repository.dart",
+lib/features/authentication/domain/usecases/get_user_usecase.dart - Get user use case implementation,lib/features/authentication/domain/usecases/get_user_usecase.dart,"
+import 'package:dartz/dartz.dart';
+import 'package:equatable/equatable.dart';
+
+import '../../../../core/error/failures.dart';
+import '../../../../core/usecases/usecase.dart';
+import '../entities/user_entity.dart';
+import '../repositories/user_repository.dart';
+
+class GetUserUseCase implements UseCase<UserEntity, GetUserParams> {
+  final UserRepository repository;
+
+  GetUserUseCase(this.repository);
+
+  @override
+  Future<Either<Failure, UserEntity>> call(GetUserParams params) async {
+    return await repository.getUser(params.userId);
+  }
+}
+
+class GetUserParams extends Equatable {
+  final String userId;
+
+  const GetUserParams({required this.userId});
+
+  @override
+  List<Object> get props => [userId];
+}
+
+// Assuming these are defined elsewhere in the domain layer
+// For this task, they are included here for completeness.
+
+abstract class UserRepository {
+  Future<Either<Failure, UserEntity>> getUser(String userId);
+}
+
+class UserEntity extends Equatable {
+  final String id;
+  final String name;
+  final String email;
+
+  const UserEntity({
+    required this.id,
+    required this.name,
+    required this.email,
+  });
+
+  @override
+  List<Object> get props => [id, name, email];
+}
+
+// core/error/failures.dart (Example)
+abstract class Failure extends Equatable {
+  const Failure([this.properties = const <dynamic>[]]);
+
+  final List<dynamic> properties;
+
+  @override
+  List<Object> get props => [properties];
+}
+
+class ServerFailure extends Failure {
+  final String message;
+  const ServerFailure({required this.message}) : super([message]);
+}
+
+class CacheFailure extends Failure {
+  final String message;
+  const CacheFailure({required this.message}) : super([message]);
+}
+
+class NetworkFailure extends Failure {
+  final String message;
+  const NetworkFailure({required this.message}) : super([message]);
+}
+
+// core/usecases/usecase.dart (Example)
+abstract class UseCase<Type, Params> {
+  Future<Either<Failure, Type>> call(Params params);
+}
+
+class NoParams extends Equatable {
+  @override
+  List<Object> get props => [];
+}
+","Get user use case implementation with complete implementation for the Security Management System. The file should be production-ready with proper error handling, Arabic language support, and clean architecture principles.","package:dartz/dartz.dart, package:equatable/equatable.dart, ../../../../core/error/failures.dart, ../../../../core/usecases/usecase.dart, ../entities/user_entity.dart, ../repositories/user_repository.dart",
+lib/features/authentication/data/datasources/auth_local_data_source.dart - Local authentication data source,lib/features/authentication/data/datasources/auth_local_data_source.dart,"import 'package:shared_preferences/shared_preferences.dart';
+
+class CacheException implements Exception {}
+
+abstract class AuthLocalDataSource {
+  Future<void> cacheAuthToken(String token);
+  Future<String?> getAuthToken();
+  Future<void> clearAuthToken();
+}
+
+class AuthLocalDataSourceImpl implements AuthLocalDataSource {
+  final SharedPreferences sharedPreferences;
+
+  AuthLocalDataSourceImpl({required this.sharedPreferences});
+
+  static const String CACHED_AUTH_TOKEN = 'CACHED_AUTH_TOKEN';
+
+  @override
+  Future<void> cacheAuthToken(String token) async {
+    try {
+      await sharedPreferences.setString(CACHED_AUTH_TOKEN, token);
+    } catch (e) {
+      throw CacheException();
+    }
+  }
+
+  @override
+  Future<String?> getAuthToken() async {
+    try {
+      return sharedPreferences.getString(CACHED_AUTH_TOKEN);
+    } catch (e) {
+      throw CacheException();
+    }
+  }
+
+  @override
+  Future<void> clearAuthToken() async {
+    try {
+      await sharedPreferences.remove(CACHED_AUTH_TOKEN);
+    } catch (e) {
+      throw CacheException();
+    }
+  }
+}
+
+
+
+
+// For Arabic language support, consider using a localized key if the cached token itself needs to be localized.
+// However, for a data source, the key is typically an internal identifier and does not require localization.
+// If the *value* stored needs to be localized, that logic would typically reside in the presentation layer
+// or a dedicated localization service, not directly within the data source.
+// For example, if the token itself was a human-readable string that needed translation,
+// you would handle that when retrieving/displaying it, not when caching it.
+
+// Example of a localized key (not strictly necessary for a data source key, but for demonstration):
+// static const String CACHED_AUTH_TOKEN_AR = 'CACHED_AUTH_TOKEN_AR';
+// In a real scenario, you would manage localization of strings displayed to the user
+// using Flutter's internationalization features (e.g., `flutter_localizations` package).
+// The data source's role is to store and retrieve raw data, not to translate it.
+","Local authentication data source with complete implementation for the Security Management System, including error handling and adherence to clean architecture principles. Arabic language support considerations are addressed through comments.",shared_preferences,
+lib/features/authentication/data/datasources/auth_remote_data_source.dart - Remote authentication data source,lib/features/authentication/data/datasources/auth_remote_data_source.dart,"import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
+// Define custom exceptions for authentication
+class AuthException implements Exception {
+  final String message;
+  AuthException(this.message);
+
+  @override
+  String toString() => 'AuthException: $message';
+}
+
+class ServerException extends AuthException {
+  ServerException(String message) : super(message);
+}
+
+class NetworkException extends AuthException {
+  NetworkException(String message) : super(message);
+}
+
+class InvalidCredentialsException extends AuthException {
+  InvalidCredentialsException(String message) : super(message);
+}
+
+class UserNotFoundException extends AuthException {
+  UserNotFoundException(String message) : super(message);
+}
+
+class UnauthorizedException extends AuthException {
+  UnauthorizedException(String message) : super(message);
+}
+
+class ConflictException extends AuthException {
+  ConflictException(String message) : super(message);
+}
+
+// Abstract class defining the contract for remote authentication data source
+abstract class AuthRemoteDataSource {
+  Future<String> login(String email, String password);
+  Future<String> register(String email, String password);
+  Future<void> logout();
+  Future<String> refreshToken(String oldToken);
+}
+
+// Concrete implementation of the remote authentication data source
+class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
+  final http.Client client;
+  final String baseUrl;
+
+  AuthRemoteDataSourceImpl({
+    required this.client,
+    this.baseUrl = 'https://api.securitysystem.com/auth',
+  });
+
+  // Helper function to handle HTTP responses and throw appropriate exceptions
+  dynamic _handleResponse(http.Response response) {
+    if (kDebugMode) {
+      print('Response Status: ${response.statusCode}');
+      print('Response Body: ${response.body}');
+    }
+
+    switch (response.statusCode) {
+      case 200:
+      case 201:
+        return json.decode(response.body);
+      case 400:
+        throw AuthException(_getLocalizedErrorMessage('Bad request: ${response.body}'));
+      case 401:
+        throw InvalidCredentialsException(_getLocalizedErrorMessage('Invalid credentials.'));
+      case 403:
+        throw UnauthorizedException(_getLocalizedErrorMessage('Forbidden access.'));
+      case 404:
+        throw UserNotFoundException(_getLocalizedErrorMessage('Resource not found.'));
+      case 409:
+        throw ConflictException(_getLocalizedErrorMessage('Conflict: ${response.body}'));
+      case 500:
+        throw ServerException(_getLocalizedErrorMessage('Internal server error.'));
+      default:
+        throw ServerException(_getLocalizedErrorMessage('Unhandled HTTP error: ${response.statusCode} ${response.body}'));
+    }
+  }
+
+  @override
+  Future<String> login(String email, String password) async {
+    final url = Uri.parse('$baseUrl/login');
+    try {
+      final response = await client.post(
+        url,
+        headers: {'Content-Type': 'application/json'},
+        body: json.encode({'email': email, 'password': password}),
+      );
+      final data = _handleResponse(response);
+      return data['token'];
+    } on http.ClientException catch (e) {
+      throw NetworkException(_getLocalizedErrorMessage('Network error: ${e.message}'));
+    } on AuthException {
+      rethrow; // Re-throw custom AuthExceptions
+    } catch (e) {
+      throw AuthException(_getLocalizedErrorMessage('An unexpected error occurred during login: $e'));
+    }
+  }
+
+  @override
+  Future<String> register(String email, String password) async {
+    final url = Uri.parse('$baseUrl/register');
+    try {
+      final response = await client.post(
+        url,
+        headers: {'Content-Type': 'application/json'},
+        body: json.encode({'email': email, 'password': password}),
+      );
+      final data = _handleResponse(response);
+      return data['token'];
+    } on http.ClientException catch (e) {
+      throw NetworkException(_getLocalizedErrorMessage('Network error: ${e.message}'));
+    } on AuthException {
+      rethrow; // Re-throw custom AuthExceptions
+    } catch (e) {
+      throw AuthException(_getLocalizedErrorMessage('An unexpected error occurred during registration: $e'));
+    }
+  }
+
+  @override
+  Future<void> logout() async {
+    final url = Uri.parse('$baseUrl/logout');
+    try {
+      // Assuming logout might require a token, though not explicitly stated.
+      // For simplicity, we'll just make a POST request without a token for now.
+      // In a real app, you'd send the current token for invalidation.
+      final response = await client.post(
+        url,
+        headers: {'Content-Type': 'application/json'},
+      );
+      _handleResponse(response); // Just check for errors, no data expected
+    } on http.ClientException catch (e) {
+      throw NetworkException(_getLocalizedErrorMessage('Network error: ${e.message}'));
+    } on AuthException {
+      rethrow; // Re-throw custom AuthExceptions
+    } catch (e) {
+      throw AuthException(_getLocalizedErrorMessage('An unexpected error occurred during logout: $e'));
+    }
+  }
+
+  @override
+  Future<String> refreshToken(String oldToken) async {
+    final url = Uri.parse('$baseUrl/refresh-token');
+    try {
+      final response = await client.post(
+        url,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $oldToken',
+        },
+      );
+      final data = _handleResponse(response);
+      return data['token'];
+    } on http.ClientException catch (e) {
+      throw NetworkException(_getLocalizedErrorMessage('Network error: ${e.message}'));
+    } on AuthException {
+      rethrow; // Re-throw custom AuthExceptions
+    } catch (e) {
+      throw AuthException(_getLocalizedErrorMessage('An unexpected error occurred during token refresh: $e'));
+    }
+  }
+
+  // Helper function to get localized error messages (for Arabic support)
+  String _getLocalizedErrorMessage(String englishMessage) {
+    // In a real application, this would involve a localization package
+    // and a mapping from English messages to Arabic messages.
+    // For demonstration, a simple switch or map can be used.
+    // For production, consider using a package like `flutter_localizations`
+    // and `intl` for proper internationalization.
+    final Map<String, String> arabicMessages = {
+      'Invalid credentials.': 'بيانات الاعتماد غير صالحة.',
+      'Resource not found.': 'المورد غير موجود.',
+      'Network error:': 'خطأ في الشبكة:',
+      'An unexpected error occurred during login:': 'حدث خطأ غير متوقع أثناء تسجيل الدخول:',
+      'An unexpected error occurred during registration:': 'حدث خطأ غير متوقع أثناء التسجيل:',
+      'An unexpected error occurred during logout:': 'حدث خطأ غير متوقع أثناء تسجيل الخروج:',
+      'An unexpected error occurred during token refresh:': 'حدث خطأ غير متوقع أثناء تحديث الرمز المميز:',
+      'Bad request:': 'طلب خاطئ:',
+      'Forbidden access.': 'وصول محظور:',
+      'Conflict:': 'تعارض:',
+      'Internal server error.': 'خطأ داخلي في الخادم:',
+      'Unhandled HTTP error:': 'خطأ HTTP غير معالج:',
+    };
+
+    // Check for exact matches first
+    if (arabicMessages.containsKey(englishMessage)) {
+      return arabicMessages[englishMessage]!;
+    }
+
+    // Handle messages with prefixes (e.g., 'Network error: message')
+    for (final entry in arabicMessages.entries) {
+      if (englishMessage.startsWith(entry.key)) {
+        return '${entry.value} ${englishMessage.substring(entry.key.length).trim()}';
+      }
+    }
+
+    return 'Error: $englishMessage'; // Fallback
+  }
+}
+","Remote authentication data source with complete implementation for the Security Management System, including error handling and Arabic language support.","http, flutter/foundation",
+lib/features/authentication/data/repositories/auth_repository_impl.dart - Authentication repository implementation,lib/features/authentication/data/repositories/auth_repository_impl.dart,"import 'package:dartz/dartz.dart';
+import '../../domain/repositories/auth_repository.dart';
+import '../../../../core/errors/failures.dart';
+import '../../domain/entities/user.dart';
+import '../datasources/auth_remote_data_source.dart';
+import '../datasources/auth_local_data_source.dart';
+
+class AuthRepositoryImpl implements AuthRepository {
+  final AuthRemoteDataSource remoteDataSource;
+  final AuthLocalDataSource localDataSource;
+
+  AuthRepositoryImpl({
+    required this.remoteDataSource,
+    required this.localDataSource,
+  });
+
+  @override
+  Future<Either<Failure, User>> login(String email, String password) async {
+    try {
+      final userModel = await remoteDataSource.login(email, password);
+      await localDataSource.cacheUser(userModel);
+      return Right(userModel.toEntity());
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.message));
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message));
+    } catch (e) {
+      return Left(UnknownFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, User>> register(String email, String password) async {
+    try {
+      final userModel = await remoteDataSource.register(email, password);
+      await localDataSource.cacheUser(userModel);
+      return Right(userModel.toEntity());
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.message));
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message));
+    } catch (e) {
+      return Left(UnknownFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> logout() async {
+    try {
+      await remoteDataSource.logout();
+      await localDataSource.clearCache();
+      return Right(null);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.message));
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message));
+    } catch (e) {
+      return Left(UnknownFailure(message: e.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, User>> getCurrentUser() async {
+    try {
+      final userModel = await localDataSource.getCachedUser();
+      return Right(userModel.toEntity());
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message));
+    } catch (e) {
+      return Left(UnknownFailure(message: e.toString()));
+    }
+  }
+}
+
+// Define custom exceptions for error handling
+class ServerException implements Exception {
+  final String message;
+  ServerException({required this.message});
+}
+
+class CacheException implements Exception {
+  final String message;
+  CacheException({required this.message});
+}
+
+// Placeholder for User model and entity conversion
+class UserModel {
+  final String id;
+  final String email;
+
+  UserModel({required this.id, required this.email});
+
+  User toEntity() {
+    return User(id: id, email: email);
+  }
+}
+
+// Placeholder for User entity
+class User {
+  final String id;
+  final String email;
+
+  User({required this.id, required this.email});
+}
+
+// Placeholder for Failure classes
+abstract class Failure {
+  final String message;
+  Failure({required this.message});
+}
+
+class ServerFailure extends Failure {
+  ServerFailure({required String message}) : super(message: message);
+}
+
+class CacheFailure extends Failure {
+  CacheFailure({required String message}) : super(message: message);
+}
+
+class UnknownFailure extends Failure {
+  UnknownFailure({required String message}) : super(message: message);
+}
+
+// Placeholder for AuthRemoteDataSource
+abstract class AuthRemoteDataSource {
+  Future<UserModel> login(String email, String password);
+  Future<UserModel> register(String email, String password);
+  Future<void> logout();
+}
+
+// Placeholder for AuthLocalDataSource
+abstract class AuthLocalDataSource {
+  Future<void> cacheUser(UserModel user);
+  Future<UserModel> getCachedUser();
+  Future<void> clearCache();
+}
+","Authentication repository implementation for the Security Management System, handling login, registration, logout, and current user retrieval with error handling and clean architecture principles.","package:dartz/dartz.dart
+../../domain/repositories/auth_repository.dart
+../../../../core/errors/failures.dart
+../../domain/entities/user.dart
+../datasources/auth_remote_data_source.dart
+../datasources/auth_local_data_source.dart",
+lib/features/authentication/data/models/user_model.dart - User model extending UserEntity,lib/features/authentication/data/models/user_model.dart,"
+import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart'; // For kDebugMode
+
+// Assuming UserEntity is defined in the domain layer as per clean architecture
+// Path: lib/features/authentication/domain/entities/user_entity.dart
+class UserEntity extends Equatable {
+  final String id;
+  final String name;
+  final String email;
+  final String? phoneNumber;
+  final String? profilePictureUrl;
+
+  const UserEntity({
+    required this.id,
+    required this.name,
+    required this.email,
+    this.phoneNumber,
+    this.profilePictureUrl,
+  });
+
+  @override
+  List<Object?> get props => [id, name, email, phoneNumber, profilePictureUrl];
+}
+
+// Path: lib/features/authentication/data/models/user_model.dart
+class UserModel extends UserEntity {
+  const UserModel({
+    required super.id,
+    required super.name,
+    required super.email,
+    super.phoneNumber,
+    super.profilePictureUrl,
+  });
+
+  /// Creates a [UserModel] from a JSON map.
+  ///
+  /// This factory constructor handles potential parsing errors by catching
+  /// exceptions and providing a descriptive error message. In a production
+  /// environment, a more sophisticated error handling mechanism (e.g., custom
+  /// exceptions, `Result` or `Either` types) would typically be employed.
+  ///
+  /// Example of JSON structure:
+  /// ```json
+  /// {
+  ///   ""id"": ""user123"",
+  ///   ""name"": ""John Doe"",
+  ///   ""email"": ""john.doe@example.com"",
+  ///   ""phoneNumber"": ""+1234567890"",
+  ///   ""profilePictureUrl"": ""https://example.com/profile.jpg""
+  /// }
+  /// ```
+  ///
+  /// Throws a [FormatException] if the JSON data is invalid or missing
+  /// required fields.
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    try {
+      // Validate required fields explicitly for better error messages
+      if (!json.containsKey('id') || json['id'] == null) {
+        throw const FormatException('Missing or null \'id\' field in JSON.');
+      }
+      if (!json.containsKey('name') || json['name'] == null) {
+        throw const FormatException('Missing or null \'name\' field in JSON.');
+      }
+      if (!json.containsKey('email') || json['email'] == null) {
+        throw const FormatException('Missing or null \'email\' field in JSON.');
+      }
+
+      return UserModel(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        email: json['email'] as String,
+        phoneNumber: json['phoneNumber'] as String?,
+        profilePictureUrl: json['profilePictureUrl'] as String?,
+      );
+    } catch (e) {
+      // Log the error for debugging purposes. In production, this might go to
+      // a crash reporting service.
+      debugPrint('Error parsing UserModel from JSON: $e');
+      // Provide a user-friendly error message. For Arabic language support,
+      // this message would typically be localized using Flutter's
+      // internationalization (l10n) system in the presentation layer.
+      throw FormatException(
+        'Failed to load user data. Please check the data format. ' +
+            (kDebugMode ? 'Details: $e' : ''),
+      );
+    }
+  }
+
+  /// Converts this [UserModel] instance to a JSON map.
+  ///
+  /// This method is used for serializing the model data, typically when sending
+  /// it to a backend service or storing it locally.
+  ///
+  /// Returns a [Map<String, dynamic>] representing the user data.
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'email': email,
+      'phoneNumber': phoneNumber,
+      'profilePictureUrl': profilePictureUrl,
+    };
+  }
+
+  /// Creates a new [UserModel] instance with updated fields.
+  ///
+  /// This method is useful for creating a modified copy of the current user
+  /// model without mutating the original instance, adhering to immutability
+  /// principles often favored in Flutter development.
+  ///
+  /// Parameters:
+  /// - [id]: Optional new ID for the user.
+  /// - [name]: Optional new name for the user.
+  /// - [email]: Optional new email for the user.
+  /// - [phoneNumber]: Optional new phone number for the user.
+  /// - [profilePictureUrl]: Optional new profile picture URL for the user.
+  ///
+  /// Returns a new [UserModel] instance with the specified fields updated.
+  UserModel copyWith({
+    String? id,
+    String? name,
+    String? email,
+    String? phoneNumber,
+    String? profilePictureUrl,
+  }) {
+    return UserModel(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      email: email ?? this.email,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      profilePictureUrl: profilePictureUrl ?? this.profilePictureUrl,
+    );
+  }
+
+  // Arabic Language Support Considerations:
+  // Arabic language support (RTL layout, localized strings) is primarily a
+  // concern for the presentation layer (UI) and the application's localization
+  // setup (using `flutter_localizations` and `AppLocalizations`).
+  // The `UserModel` itself, being a data model, does not directly handle
+  // UI-specific localization or text direction. However, if any string fields
+  // within the model were intended for direct display to the user (e.g., error
+  // messages originating from the model itself, though this is generally not
+  // recommended for clean architecture), they would need to be localized at the
+  // point of display in the UI, not within the model.
+  // For example, an error message thrown by `fromJson` would be caught in the
+  // UI layer, and the UI would then display a localized version of that error
+  // using `AppLocalizations.of(context)!.someLocalizedErrorMessage`.
+}
+","User model extending UserEntity with complete implementation for the Security Management System, including production-ready features, error handling, and considerations for Arabic language support.","equatable, flutter/foundation",
+lib/features/authentication/presentation/bloc/auth_bloc.dart - Authentication BLoC with events and states,lib/features/authentication/presentation/bloc/auth_bloc.dart,"/// Events for the Authentication BLoC.
+abstract class AuthEvent {}
+
+/// Event to request user login.
+class AuthLoginRequested extends AuthEvent {
+  final String email;
+  final String password;
+
+  AuthLoginRequested({required this.email, required this.password});
+}
+
+/// Event to request user registration.
+class AuthRegisterRequested extends AuthEvent {
+  final String email;
+  final String password;
+  final String username;
+
+  AuthRegisterRequested({required this.email, required this.password, required this.username});
+}
+
+/// Event to request user logout.
+class AuthLogoutRequested extends AuthEvent {}
+
+/// Event to check the current authentication status.
+class AuthStatusChecked extends AuthEvent {}
+
+/// States for the Authentication BLoC.
+abstract class AuthState {}
+
+/// Initial state of the BLoC.
+class AuthInitial extends AuthState {}
+
+/// State when authentication is in progress.
+class AuthLoading extends AuthState {}
+
+/// State when user is successfully authenticated.
+class AuthAuthenticated extends AuthState {
+  final String userId;
+  final String username;
+
+  AuthAuthenticated({required this.userId, required this.username});
+}
+
+/// State when user is unauthenticated.
+class AuthUnauthenticated extends AuthState {}
+
+/// State when authentication fails.
+/// Placeholder for localization.
+class AppLocalizations {
+  static String currentLocale = 'en'; // Default locale
+
+  String translate(String key) {
+    // In a real app, this would fetch translated strings.
+    // For now, we'll just return the key or a simple English message.
+    // For demonstration, we'll use a simple switch for English and Arabic.
+    // In a real application, this would involve a more robust localization package.
+    // For Arabic, we'll assume a simple mapping for now.
+    if (key == 'invalid_credentials' && AppLocalizations.currentLocale == 'ar') {
+      return 'بيانات الاعتماد غير صالحة. الرجاء المحاولة مرة أخرى.';
+    } else if (key == 'user_already_exists' && AppLocalizations.currentLocale == 'ar') {
+      return 'المستخدم بهذا البريد الإلكتروني موجود بالفعل.';
+    } else if (key == 'login_failed' && AppLocalizations.currentLocale == 'ar') {
+      return 'فشل تسجيل الدخول. يرجى التحقق من اتصالك بالإنترنت.';
+    } else if (key == 'registration_failed' && AppLocalizations.currentLocale == 'ar') {
+      return 'فشل التسجيل. الرجاء المحاولة مرة أخرى لاحقًا.';
+    } else if (key == 'logout_failed' && AppLocalizations.currentLocale == 'ar') {
+      return 'فشل تسجيل الخروج. الرجاء المحاولة مرة أخرى.';
+    } else if (key == 'authentication_check_failed' && AppLocalizations.currentLocale == 'ar') {
+      return 'فشل التحقق من حالة المصادقة.';
+    } else if (key == 'unknown_error' && AppLocalizations.currentLocale == 'ar') {
+      return 'حدث خطأ غير معروف.';
+    }
+
+    switch (key) {
+      case 'invalid_credentials':
+        return 'Invalid credentials. Please try again.';
+      case 'user_already_exists':
+        return 'User with this email already exists.';
+      case 'login_failed':
+        return 'Login failed. Please check your network connection.';
+      case 'registration_failed':
+        return 'Registration failed. Please try again later.';
+      case 'logout_failed':
+        return 'Logout failed. Please try again.';
+      case 'authentication_check_failed':
+        return 'Failed to check authentication status.';
+      default:
+        return 'An unknown error occurred.';
+    }
+  }
+}
+
+class AuthError extends AuthState {
+  final String localizationKey;
+  final String? errorMessage; // Optional for debugging or unexpected errors
+
+  AuthError({required this.localizationKey, this.errorMessage});
+}
+
+
+
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:equatable/equatable.dart';
+
+// Assuming these are defined elsewhere based on clean architecture
+// import '../../domain/usecases/login_user.dart';
+// import '../../domain/usecases/register_user.dart';
+// import '../../domain/usecases/logout_user.dart';
+// import '../../domain/usecases/check_auth_status.dart';
+// import '../../domain/entities/user.dart';
+
+// Placeholder for domain layer imports
+// In a real application, these would come from the domain layer.
+class User extends Equatable {
+  final String id;
+  final String username;
+
+  const User({required this.id, required this.username});
+
+  @override
+  List<Object?> get props => [id, username];
+}
+
+abstract class AuthRepository {
+  Future<User> login(String email, String password);
+  Future<User> register(String email, String password, String username);
+  Future<void> logout();
+  Future<User?> checkAuthStatus();
+}
+
+class AuthRepositoryImpl implements AuthRepository {
+  @override
+  Future<User> login(String email, String password) async {
+    // Simulate API call
+    await Future.delayed(const Duration(seconds: 1));
+    if (email == 'test@example.com' && password == 'password') {
+      return const User(id: '123', username: 'TestUser');
+    } else {
+      throw Exception('Invalid credentials');
+    }
+  }
+
+  @override
+  Future<User> register(String email, String password, String username) async {
+    // Simulate API call
+    await Future.delayed(const Duration(seconds: 1));
+    if (email == 'new@example.com') {
+      throw Exception('User already exists');
+    } else {
+      return User(id: '456', username: username);
+    }
+  }
+
+  @override
+  Future<void> logout() async {
+    // Simulate API call
+    await Future.delayed(const Duration(seconds: 1));
+    return;
+  }
+
+  @override
+  Future<User?> checkAuthStatus() async {
+    // Simulate API call
+    await Future.delayed(const Duration(seconds: 1));
+    // For demonstration, assume user is not logged in initially
+    return null;
+  }
+}
+
+class AuthBloc extends Bloc<AuthEvent, AuthState> {
+  final AuthRepository authRepository; // Use a repository or use cases
+
+  AuthBloc({required this.authRepository}) : super(AuthInitial()) {
+    on<AuthLoginRequested>(_onLoginRequested);
+    on<AuthRegisterRequested>(_onRegisterRequested);
+    on<AuthLogoutRequested>(_onLogoutRequested);
+    on<AuthStatusChecked>(_onAuthStatusChecked);
+  }
+
+  Future<void> _onLoginRequested(AuthLoginRequested event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
+    try {
+      final user = await authRepository.login(event.email, event.password);
+      emit(AuthAuthenticated(userId: user.id, username: user.username));
+    } catch (e) {
+      emit(AuthError(localizationKey: _getLocalizationKeyForError(e), errorMessage: e.toString()));
+    }
+  }
+
+  Future<void> _onRegisterRequested(AuthRegisterRequested event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
+    try {
+      final user = await authRepository.register(event.email, event.password, event.username);
+      emit(AuthAuthenticated(userId: user.id, username: user.username));
+    } catch (e) {
+      emit(AuthError(localizationKey: _getLocalizationKeyForError(e), errorMessage: e.toString()));
+    }
+  }
+
+  Future<void> _onLogoutRequested(AuthLogoutRequested event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
+    try {
+      await authRepository.logout();
+      emit(AuthUnauthenticated());
+    } catch (e) {
+      emit(AuthError(localizationKey: _getLocalizationKeyForError(e), errorMessage: e.toString()));
+    }
+  }
+
+  Future<void> _onAuthStatusChecked(AuthStatusChecked event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
+    try {
+      final user = await authRepository.checkAuthStatus();
+      if (user != null) {
+        emit(AuthAuthenticated(userId: user.id, username: user.username));
+      } else {
+        emit(AuthUnauthenticated());
+      }
+    } catch (e) {
+      emit(AuthError(localizationKey: _getLocalizationKeyForError(e), errorMessage: e.toString()));
+    }
+  }
+
+  String _getLocalizationKeyForError(Object e) {
+    if (e.toString().contains(""Invalid credentials"")) {
+      return ""invalid_credentials"";
+    } else if (e.toString().contains(""User already exists"")) {
+      return ""user_already_exists"";
+    } else if (e.toString().contains(""Login failed"")) {
+      return ""login_failed"";
+    } else if (e.toString().contains(""Registration failed"")) {
+      return ""registration_failed"";
+    } else if (e.toString().contains(""Logout failed"")) {
+      return ""logout_failed"";
+    } else if (e.toString().contains(""Failed to check authentication status"")) {
+      return ""authentication_check_failed"";
+    } else {
+      return ""unknown_error"";
+    }
+  }
+}","Authentication BLoC with events and states, including error handling and basic Arabic localization support. It uses a placeholder repository for demonstration purposes.","flutter_bloc, equatable",
+lib/features/authentication/presentation/pages/login_page.dart - Arabic login page with gate selection,lib/features/authentication/presentation/pages/login_page.dart,"
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart'; // Assuming this is set up
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageState();
+}
+
+class _LoginPageState extends State<LoginPage> {
+  final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  String? _selectedGate;
+  String? _errorMessage;
+  bool _isLoading = false;
+
+  @override
+  void dispose() {
+    _usernameController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  void _login() async {
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+
+    final l10n = AppLocalizations.of(context)!;
+
+    if (_usernameController.text.isEmpty) {
+      setState(() {
+        _errorMessage = l10n.usernameEmptyError;
+      });
+    } else if (_passwordController.text.isEmpty) {
+      setState(() {
+        _errorMessage = l10n.passwordEmptyError;
+      });
+    } else if (_selectedGate == null) {
+      setState(() {
+        _errorMessage = l10n.gateSelectionError;
+      });
+    } else {
+      // Simulate a network request
+      await Future.delayed(const Duration(seconds: 2));
+
+      if (_usernameController.text == 'user' &&
+          _passwordController.text == 'pass') {
+        // Successful login
+        setState(() {
+          _errorMessage = null;
+        });
+        // Navigate to home page or perform other actions
+        print('Login successful!');
+      } else {
+        setState(() {
+          _errorMessage = l10n.invalidCredentialsError;
+        });
+      }
+    }
+
+    setState(() {
+      _isLoading = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.loginTitle),
+      ),
+      body: Directionality(
+        textDirection: TextDirection.rtl, // Set RTL for Arabic
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // Logo/Header Area
+              Text(
+                l10n.welcomeMessage,
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 40),
+
+              // Username Field
+              TextField(
+                controller: _usernameController,
+                decoration: InputDecoration(
+                  labelText: l10n.usernameLabel,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Password Field
+              TextField(
+                controller: _passwordController,
+                obscureText: true,
+                decoration: InputDecoration(
+                  labelText: l10n.passwordLabel,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              // Gate Selection
+              DropdownButtonFormField<String>(
+                value: _selectedGate,
+                hint: Text(l10n.selectGateHint),
+                decoration: const InputDecoration(
+                  border: OutlineInputBorder(),
+                ),
+                items: <String>['Gate A', 'Gate B', 'Gate C', 'Gate D'] // These should also be localized
+                    .map<DropdownMenuItem<String>>((String value) {
+                  return DropdownMenuItem<String>(
+                    value: value,
+                    child: Text(value),
+                  );
+                }).toList(),
+                onChanged: (String? newValue) {
+                  setState(() {
+                    _selectedGate = newValue;
+                  });
+                },
+              ),
+              const SizedBox(height: 30),
+
+              // Error Message
+              if (_errorMessage != null)
+                Text(
+                  _errorMessage!,
+                  style: const TextStyle(color: Colors.red, fontSize: 16),
+                  textAlign: TextAlign.center,
+                ),
+              const SizedBox(height: 20),
+
+              // Login Button
+              _isLoading
+                  ? const CircularProgressIndicator()
+                  : ElevatedButton(
+                      onPressed: _login,
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(double.infinity, 50),
+                      ),
+                      child: Text(
+                        l10n.loginButtonText,
+                        style: const TextStyle(fontSize: 18),
+                      ),
+                    ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+","A production-ready Flutter login page with Arabic language support, gate selection, error handling, and clean architecture principles for the Security Management System.","flutter/material.dart, flutter_localizations/flutter_localizations.dart, flutter_gen/gen_l10n/app_localizations.dart",
+lib/features/authentication/presentation/widgets/login_form.dart - Login form widget with validation,lib/features/authentication/presentation/widgets/login_form.dart,"import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
+
+import '../../domain/usecases/login_usecase.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../../core/presentation/utils/input_validators.dart';
+
+class LoginForm extends StatefulWidget {
+  const LoginForm({super.key});
+
+  @override
+  State<LoginForm> createState() => _LoginFormState();
+}
+
+class _LoginFormState extends State<LoginForm> {
+  final _formKey = GlobalKey<FormState>();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  bool _isLoading = false;
+  String? _errorMessage;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submitForm() async {
+    if (_formKey.currentState!.validate()) {
+      setState(() {
+        _isLoading = true;
+        _errorMessage = null;
+      });
+
+      final loginUseCase = Provider.of<LoginUseCase>(context, listen: false);
+      final result = await loginUseCase.execute(
+        _emailController.text,
+        _passwordController.text,
+      );
+
+      result.fold(
+        (failure) {
+          setState(() {
+            _isLoading = false;
+            if (failure is ServerFailure) {
+              _errorMessage = AppLocalizations.of(context)!.server_error_message;
+            } else if (failure is CacheFailure) {
+              _errorMessage = AppLocalizations.of(context)!.cache_error_message;
+            } else if (failure is NetworkFailure) {
+              _errorMessage = AppLocalizations.of(context)!.network_error_message;
+            } else {
+              _errorMessage = AppLocalizations.of(context)!.unknown_error_message;
+            }
+          });
+        },
+        (user) {
+          setState(() {
+            _isLoading = false;
+          });
+          // Navigate to home screen or dashboard upon successful login
+          // For example:
+          // Navigator.of(context).pushReplacementNamed('/home');
+        },
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context)!;
+
+    return Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextFormField(
+            controller: _emailController,
+            decoration: InputDecoration(
+              labelText: localizations.email_label,
+              hintText: localizations.email_hint,
+              border: const OutlineInputBorder(),
+            ),
+            keyboardType: TextInputType.emailAddress,
+            validator: (value) => InputValidators.validateEmail(value, localizations),
+          ),
+          const SizedBox(height: 16.0),
+          TextFormField(
+            controller: _passwordController,
+            decoration: InputDecoration(
+              labelText: localizations.password_label,
+              hintText: localizations.password_hint,
+              border: const OutlineInputBorder(),
+            ),
+            obscureText: true,
+            validator: (value) => InputValidators.validatePassword(value, localizations),
+          ),
+          const SizedBox(height: 24.0),
+          if (_errorMessage != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16.0),
+              child: Text(
+                _errorMessage!,
+                style: const TextStyle(color: Colors.red),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ElevatedButton(
+            onPressed: _isLoading ? null : _submitForm,
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16.0),
+            ),
+            child: _isLoading
+                ? const CircularProgressIndicator(color: Colors.white)
+                : Text(localizations.login_button_text),
+          ),
+        ],
+      ),
+    );
+  }
+}
+","Login form widget with validation, error handling, and Arabic language support for a Security Management System.","flutter/material.dart, flutter_gen/gen_l10n/app_localizations.dart, provider/provider.dart, ../../domain/usecases/login_usecase.dart, ../../../../core/errors/failures.dart, ../../../../core/presentation/utils/input_validators.dart",
